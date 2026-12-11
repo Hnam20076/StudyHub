@@ -22,7 +22,7 @@ import {
   getColorById,
   escapeHtml
 } from '../utils/helpers.js';
-import { openScheduleFormModal, getCurrentWeekNumber } from './schedule.js';
+import { openScheduleFormModal, getCurrentWeekNumber, getCurrentSemesterId } from './schedule.js';
 import { openTaskFormModal } from './tasks.js';
 import { openSubjectDetailModal } from './subjects.js';
 import { calculateSubjectFinal, convertScoreToGrade } from './grades.js';
@@ -79,9 +79,13 @@ export async function renderDashboard(onNavigate) {
   const todayStr = now.toISOString().split('T')[0];
   const currentMinutes = timeToMinutes(formatTimeHM(now));
 
-  // 2. Class calculations (filtered by current academic week for real-time accuracy)
-  const currentWeek = getCurrentWeekNumber(now);
-  const currentWeekSchedules = schedules.filter(s => s.week === undefined || s.week === currentWeek);
+  // 2. Class calculations (filtered by real-time active semester & week)
+  const currentSemester = getCurrentSemesterId(now);
+  const currentWeek = getCurrentWeekNumber(now, currentSemester);
+  const currentWeekSchedules = schedules.filter(s =>
+    (s.semester || 'HK2') === currentSemester &&
+    (s.week === undefined || s.week === currentWeek)
+  );
 
   const todayClasses = currentWeekSchedules
     .filter(s => s.dayOfWeek === currentVnDay)

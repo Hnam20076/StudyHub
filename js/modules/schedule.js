@@ -21,99 +21,157 @@ import {
 import { openModal, confirmDialog } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
-export const WEEK_DATE_RANGES = {
-  1: '11/01/2027 - 17/01/2027',
-  2: '18/01/2027 - 24/01/2027',
-  3: '15/02/2027 - 21/02/2027',
-  4: '22/02/2027 - 28/02/2027',
-  5: '01/03/2027 - 07/03/2027',
-  6: '08/03/2027 - 14/03/2027',
-  7: '15/03/2027 - 21/03/2027',
-  8: '22/03/2027 - 28/03/2027',
-  9: '29/03/2027 - 04/04/2027',
-  10: '05/04/2027 - 11/04/2027',
-  11: '12/04/2027 - 18/04/2027',
-  12: '19/04/2027 - 25/04/2027',
-  13: '26/04/2027 - 02/05/2027',
-  14: '03/05/2027 - 09/05/2027',
-  15: '10/05/2027 - 16/05/2027',
-  16: '17/05/2027 - 23/05/2027'
+export const SEMESTER_CONFIGS = {
+  HK1: {
+    id: 'HK1',
+    shortLabel: 'Học kỳ 1',
+    label: 'Học kỳ 1 • 2026-2027',
+    weekDateRanges: {
+      1: '07/09/2026 - 13/09/2026',
+      2: '14/09/2026 - 20/09/2026',
+      3: '21/09/2026 - 27/09/2026',
+      4: '28/09/2026 - 04/10/2026',
+      5: '05/10/2026 - 11/10/2026',
+      6: '12/10/2026 - 18/10/2026',
+      7: '19/10/2026 - 25/10/2026',
+      8: '26/10/2026 - 01/11/2026',
+      9: '02/11/2026 - 08/11/2026',
+      10: '09/11/2026 - 15/11/2026',
+      11: '16/11/2026 - 22/11/2026',
+      12: '23/11/2026 - 29/11/2026',
+      13: '30/11/2026 - 06/12/2026',
+      14: '07/12/2026 - 13/12/2026',
+      15: '14/12/2026 - 20/12/2026',
+      16: '21/12/2026 - 27/12/2026'
+    }
+  },
+  HK2: {
+    id: 'HK2',
+    shortLabel: 'Học kỳ 2',
+    label: 'Học kỳ 2 • 2026-2027',
+    weekDateRanges: {
+      1: '11/01/2027 - 17/01/2027',
+      2: '18/01/2027 - 24/01/2027',
+      3: '15/02/2027 - 21/02/2027',
+      4: '22/02/2027 - 28/02/2027',
+      5: '01/03/2027 - 07/03/2027',
+      6: '08/03/2027 - 14/03/2027',
+      7: '15/03/2027 - 21/03/2027',
+      8: '22/03/2027 - 28/03/2027',
+      9: '29/03/2027 - 04/04/2027',
+      10: '05/04/2027 - 11/04/2027',
+      11: '12/04/2027 - 18/04/2027',
+      12: '19/04/2027 - 25/04/2027',
+      13: '26/04/2027 - 02/05/2027',
+      14: '03/05/2027 - 09/05/2027',
+      15: '10/05/2027 - 16/05/2027',
+      16: '17/05/2027 - 23/05/2027'
+    }
+  },
+  HK3: {
+    id: 'HK3',
+    shortLabel: 'Học kỳ 3',
+    label: 'Học kỳ 3 (Hè) • 2026-2027',
+    weekDateRanges: {}
+  }
 };
 
-/**
- * Calculate the current academic week number (1 - 16) based on target date and WEEK_DATE_RANGES.
- * Boundary rules:
- * - If today is before start of Week 1 -> returns 1
- * - If today is after end of Week 16 -> returns 16
- * - If today falls in a holiday gap (e.g. Tết break between Week 2 & Week 3) -> returns the next upcoming week
- * - Otherwise returns the week number (1 - 16) containing today
- *
- * @param {Date} [targetDate=new Date()]
- * @returns {number} Week number (1 to 16)
- */
-export function getCurrentWeekNumber(targetDate = new Date()) {
-  const targetTime = targetDate.getTime();
+export const WEEK_DATE_RANGES = SEMESTER_CONFIGS.HK2.weekDateRanges;
 
-  // Helper to parse 'DD/MM/YYYY' into milliseconds timestamp
-  const parseDateParts = (str, isEndOfDay = false) => {
-    const [d, m, y] = str.trim().split('/').map(Number);
-    return isEndOfDay
-      ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
-      : new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+function parseDateParts(str, isEndOfDay = false) {
+  const [d, m, y] = str.trim().split('/').map(Number);
+  return isEndOfDay
+    ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
+    : new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+}
+
+function getSemesterWeekRangeBounds(semId) {
+  const ranges = (SEMESTER_CONFIGS[semId] && SEMESTER_CONFIGS[semId].weekDateRanges) || {};
+  const weekNums = Object.keys(ranges).map(Number).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+  if (weekNums.length === 0) return null;
+  const firstParts = ranges[weekNums[0]].split('-');
+  const lastParts = ranges[weekNums[weekNums.length - 1]].split('-');
+  return {
+    weekNums,
+    ranges,
+    start: parseDateParts(firstParts[0], false),
+    end: parseDateParts(lastParts[1], true)
   };
+}
 
-  // Boundary check: before Week 1 start -> default Week 1
-  const week1Parts = WEEK_DATE_RANGES[1].split('-');
-  const week1Start = parseDateParts(week1Parts[0], false);
-  if (targetTime < week1Start) {
-    return 1;
+/**
+ * Automatically detect the real-time active semester ('HK1', 'HK2', 'HK3', ...) based on targetDate.
+ */
+export function getCurrentSemesterId(targetDate = new Date()) {
+  const targetTime = targetDate.getTime();
+  const semIds = Object.keys(SEMESTER_CONFIGS).sort();
+  let lastDatedSem = 'HK2';
+
+  for (const semId of semIds) {
+    const bounds = getSemesterWeekRangeBounds(semId);
+    if (!bounds) continue;
+    lastDatedSem = semId;
+    if (targetTime <= bounds.end) {
+      return semId;
+    }
   }
+  return lastDatedSem;
+}
 
-  // Boundary check: after Week 16 end -> default Week 16
-  const week16Parts = WEEK_DATE_RANGES[16].split('-');
-  const week16End = parseDateParts(week16Parts[1], true);
-  if (targetTime > week16End) {
-    return 16;
-  }
+/**
+ * Calculate the current academic week number (1 - N) for a given semester and target date.
+ */
+export function getCurrentWeekNumber(targetDate = new Date(), semesterId = null) {
+  const semId = semesterId || getCurrentSemesterId(targetDate);
+  const bounds = getSemesterWeekRangeBounds(semId);
+  if (!bounds) return 1;
 
-  // Search through weeks 1 to 16 (and return next upcoming week if in a holiday gap)
-  for (let w = 1; w <= 16; w++) {
-    const rangeStr = WEEK_DATE_RANGES[w];
+  const targetTime = targetDate.getTime();
+  const { weekNums, ranges, start, end } = bounds;
+
+  if (targetTime < start) return weekNums[0];
+  if (targetTime > end) return weekNums[weekNums.length - 1];
+
+  for (const w of weekNums) {
+    const rangeStr = ranges[w];
     if (!rangeStr) continue;
     const [startStr, endStr] = rangeStr.split('-');
     const startTime = parseDateParts(startStr, false);
     const endTime = parseDateParts(endStr, true);
 
-    if (targetTime >= startTime && targetTime <= endTime) {
-      return w;
-    }
-    if (targetTime < startTime) {
-      return w;
-    }
+    if (targetTime >= startTime && targetTime <= endTime) return w;
+    if (targetTime < startTime) return w;
   }
 
-  return 1;
+  return weekNums[0];
 }
 
 let currentScheduleData = [];
 let linkedNotes = [];
 let linkedMindmaps = [];
 let currentViewMode = 'week'; // 'week' | 'day'
-let currentWeekNumber = getCurrentWeekNumber(); // 1 to 16, or 'all'
+let currentSemesterId = getCurrentSemesterId();
+let currentWeekNumber = getCurrentWeekNumber(new Date(), currentSemesterId); // 1 to 16, or 'all'
 let currentSelectedDay = getCurrentVnDay(); // 2 to 8
 let currentSubjectFilter = 'all';
-let currentSemesterLabel = 'Học kỳ 2 • 2026-2027';
 let realtimeTickerId = null;
 
 export async function initScheduleModule() {
   await loadSchedules();
-  currentWeekNumber = getCurrentWeekNumber();
+  currentSemesterId = getCurrentSemesterId();
+  currentWeekNumber = getCurrentWeekNumber(new Date(), currentSemesterId);
   renderSchedule();
   setupKeyboardShortcuts();
   startScheduleRealtimeTicker();
-  initVluSyncBridge(async () => {
+  initVluSyncBridge(async (syncedInfo) => {
     await loadSchedules();
-    currentWeekNumber = getCurrentWeekNumber();
+    if (syncedInfo && syncedInfo.semesterId) {
+      currentSemesterId = syncedInfo.semesterId;
+    } else {
+      currentSemesterId = getCurrentSemesterId();
+    }
+    currentSubjectFilter = 'all';
+    currentWeekNumber = getCurrentWeekNumber(new Date(), currentSemesterId);
     renderSchedule();
   });
 }
@@ -131,7 +189,8 @@ function startScheduleRealtimeTicker() {
     if (nowDay !== lastDay) {
       lastDay = nowDay;
       currentSelectedDay = nowDay;
-      currentWeekNumber = getCurrentWeekNumber();
+      currentSemesterId = getCurrentSemesterId();
+      currentWeekNumber = getCurrentWeekNumber(new Date(), currentSemesterId);
     }
     renderSchedule();
   }, 60 * 1000);
@@ -140,19 +199,32 @@ function startScheduleRealtimeTicker() {
 export async function loadSchedules() {
   currentScheduleData = await getAll('schedules');
   try {
-    const [notes, mindmaps, customRanges, customSemLabel] = await Promise.all([
+    const [notes, mindmaps, savedConfigs] = await Promise.all([
       getAll('notes'),
       getAll('mindmaps'),
-      getSetting('schedule_week_date_ranges'),
-      getSetting('schedule_semester_label')
+      getSetting('schedule_semester_configs')
     ]);
     linkedNotes = (notes || []).filter(n => !n.deletedAt);
     linkedMindmaps = (mindmaps || []).filter(m => !m.deletedAt);
-    if (customRanges && typeof customRanges === 'object' && Object.keys(customRanges).length > 0) {
-      Object.assign(WEEK_DATE_RANGES, customRanges);
-    }
-    if (customSemLabel) {
-      currentSemesterLabel = customSemLabel;
+    if (savedConfigs && typeof savedConfigs === 'object') {
+      for (const [semId, cfg] of Object.entries(savedConfigs)) {
+        if (!SEMESTER_CONFIGS[semId]) {
+          SEMESTER_CONFIGS[semId] = {
+            id: semId,
+            shortLabel: cfg.shortLabel || semId.replace(/^HK/i, 'Học kỳ '),
+            label: cfg.label || semId,
+            weekDateRanges: cfg.weekDateRanges || {}
+          };
+        } else {
+          if (cfg.label) SEMESTER_CONFIGS[semId].label = cfg.label;
+          if (cfg.weekDateRanges && Object.keys(cfg.weekDateRanges).length > 0) {
+            SEMESTER_CONFIGS[semId].weekDateRanges = {
+              ...SEMESTER_CONFIGS[semId].weekDateRanges,
+              ...cfg.weekDateRanges
+            };
+          }
+        }
+      }
     }
   } catch (err) {
     console.warn('Không thể nạp dữ liệu liên kết:', err);
@@ -197,19 +269,49 @@ export function renderSchedule() {
 
   const currentVnDay = getCurrentVnDay();
   const currentMinutes = timeToMinutes(formatTimeHM(new Date()));
+  const realtimeSemId = getCurrentSemesterId();
 
-  // Extract unique subjects across all schedules
-  const uniqueSubjects = Array.from(new Set(currentScheduleData.map(s => s.subjectName).filter(Boolean)));
+  // Build ordered list of semesters (HK1, HK2, HK3, plus any extra semesters in data)
+  const semesterIdSet = new Set(Object.keys(SEMESTER_CONFIGS));
+  currentScheduleData.forEach(s => {
+    if (s.semester) semesterIdSet.add(s.semester);
+  });
+  const semesterIds = Array.from(semesterIdSet).sort((a, b) => {
+    const na = parseInt(a.replace(/\D/g, ''), 10) || 99;
+    const nb = parseInt(b.replace(/\D/g, ''), 10) || 99;
+    return na - nb;
+  });
+
+  if (!semesterIds.includes(currentSemesterId)) {
+    currentSemesterId = semesterIds[0] || 'HK2';
+  }
+
+  const activeSemConfig = SEMESTER_CONFIGS[currentSemesterId] || {
+    id: currentSemesterId,
+    shortLabel: currentSemesterId.replace(/^HK/i, 'Học kỳ '),
+    label: currentSemesterId,
+    weekDateRanges: {}
+  };
+  const activeWeekRanges = activeSemConfig.weekDateRanges || {};
+
+  // Filter items belonging to the selected semester
+  const semesterSchedules = currentScheduleData.filter(item => (item.semester || 'HK2') === currentSemesterId);
+
+  // Determine total weeks for this semester (default 16, or max week in data)
+  const maxWeekInData = semesterSchedules.reduce((m, s) => Math.max(m, Number(s.week) || 0), 0);
+  const maxWeekInRanges = Object.keys(activeWeekRanges).reduce((m, k) => Math.max(m, Number(k) || 0), 0);
+  const totalWeeks = Math.max(16, maxWeekInData, maxWeekInRanges);
+
+  // Extract unique subjects in current semester
+  const uniqueSubjects = Array.from(new Set(semesterSchedules.map(s => s.subjectName).filter(Boolean)));
 
   // Filter items by week and subject
-  const filteredData = currentScheduleData.filter(item => {
-    // Week filter
+  const filteredData = semesterSchedules.filter(item => {
     if (currentWeekNumber !== 'all') {
       if (item.week !== undefined && item.week !== currentWeekNumber) {
         return false;
       }
     }
-    // Subject filter
     if (currentSubjectFilter !== 'all' && item.subjectName !== currentSubjectFilter) {
       return false;
     }
@@ -218,26 +320,28 @@ export function renderSchedule() {
 
   // Calculate count per week for tabs
   const weekCounts = {};
-  for (let w = 1; w <= 16; w++) {
-    weekCounts[w] = currentScheduleData.filter(s => s.week === w).length;
+  for (let w = 1; w <= totalWeeks; w++) {
+    weekCounts[w] = semesterSchedules.filter(s => s.week === w).length;
   }
+
+  const currentRangeText = activeWeekRanges[currentWeekNumber] ? ` (${activeWeekRanges[currentWeekNumber]})` : '';
 
   container.innerHTML = `
     <!-- Schedule Header Bar -->
-    <div class="mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
           <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
             <i data-lucide="calendar" class="w-5 h-5"></i>
           </div>
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Thời khóa biểu 16 Tuần</h2>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Thời khóa biểu</h2>
           <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            ${escapeHtml(currentSemesterLabel)}
+            ${escapeHtml(activeSemConfig.label)}
           </span>
         </div>
         <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
           Hôm nay: <strong class="text-slate-700 dark:text-slate-200">${formatDateVietnamese(new Date())}</strong>
-          • Đang xem: <span class="text-indigo-600 dark:text-indigo-400 font-bold">${currentWeekNumber === 'all' ? 'Tất cả các tuần (16 tuần)' : `Tuần ${currentWeekNumber} (${WEEK_DATE_RANGES[currentWeekNumber] || ''})`}</span> (${filteredData.length} buổi học)
+          • Đang xem: <span class="text-indigo-600 dark:text-indigo-400 font-bold">${currentWeekNumber === 'all' ? `Tất cả ${totalWeeks} tuần` : `Tuần ${currentWeekNumber}${currentRangeText}`}</span> (${filteredData.length} buổi học)
         </p>
       </div>
 
@@ -278,27 +382,58 @@ export function renderSchedule() {
       </div>
     </div>
 
-    <!-- 16-Week Navigation Bar -->
+    <!-- Semester Switcher Bar (HK1 / HK2 / HK3 / ...) -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 mb-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        ${semesterIds.map(semId => {
+          const cfg = SEMESTER_CONFIGS[semId] || { id: semId, shortLabel: semId.replace(/^HK/i, 'Học kỳ ') };
+          const count = currentScheduleData.filter(s => (s.semester || 'HK2') === semId).length;
+          const isActive = semId === currentSemesterId;
+          const isRealtime = semId === realtimeSemId;
+
+          return `
+            <button
+              type="button"
+              data-semester="${escapeHtml(semId)}"
+              class="btn-semester-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-bold border transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+              }"
+            >
+              <span>${escapeHtml(cfg.shortLabel || semId)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${count} buổi</span>
+              ${isRealtime ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wide ${isActive ? 'bg-emerald-400 text-slate-900' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}">Hiện tại</span>` : ''}
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <div class="text-[11px] text-slate-400 px-2 hidden sm:block">
+        Mỗi học kỳ lưu riêng biệt • Tự nhận diện theo thời gian thực
+      </div>
+    </div>
+
+    <!-- Week Navigation Bar -->
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 mb-6 shadow-sm overflow-hidden">
       <div class="flex items-center justify-between px-2 pb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
         <span class="flex items-center gap-1.5">
           <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-indigo-500"></i>
-          Chọn tuần học (Phím mũi tên ← → để chuyển tuần nhanh):
+          Chọn tuần học (${escapeHtml(activeSemConfig.shortLabel)} • Phím mũi tên ← → để chuyển tuần):
         </span>
         <button id="btn-week-all" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${currentWeekNumber === 'all' ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-          Tất cả 16 tuần (${currentScheduleData.length})
+          Tất cả ${totalWeeks} tuần (${semesterSchedules.length})
         </button>
       </div>
 
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1" id="week-tabs-container">
-        ${Array.from({ length: 16 }, (_, i) => i + 1).map(w => {
+        ${Array.from({ length: totalWeeks }, (_, i) => i + 1).map(w => {
           const isActive = currentWeekNumber === w;
           const count = weekCounts[w] || 0;
 
           return `
             <button
               data-week="${w}"
-              title="Tuần ${w}: ${WEEK_DATE_RANGES[w]}"
+              title="Tuần ${w}${activeWeekRanges[w] ? `: ${activeWeekRanges[w]}` : ''}"
               class="btn-week-tab flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                 isActive
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20 scale-105'
@@ -315,7 +450,25 @@ export function renderSchedule() {
 
     <!-- Main Schedule Content Area -->
     <div id="schedule-content">
-      ${currentViewMode === 'week' ? renderWeekView(filteredData, currentVnDay, currentMinutes) : renderDayView(filteredData, currentVnDay, currentMinutes)}
+      ${semesterSchedules.length === 0 ? `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center max-w-lg mx-auto">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+            <i data-lucide="calendar-plus" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">${escapeHtml(activeSemConfig.shortLabel)} chưa có thời khóa biểu</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Bạn có thể đồng bộ trực tiếp ${escapeHtml(currentSemesterId)} từ cổng đào tạo VLU hoặc thêm buổi học thủ công.</p>
+          <div class="flex items-center justify-center gap-2.5 flex-wrap">
+            <button id="btn-empty-sync-sem" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Đồng bộ ${escapeHtml(currentSemesterId)} từ VLU</span>
+            </button>
+            <button id="btn-empty-add-class" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Thêm buổi học</span>
+            </button>
+          </div>
+        </div>
+      ` : (currentViewMode === 'week' ? renderWeekView(filteredData, currentVnDay, currentMinutes) : renderDayView(filteredData, currentVnDay, currentMinutes))}
     </div>
   `;
 
@@ -670,6 +823,28 @@ function renderOnlineBadge(room, compact = false) {
  * Setup Event Listeners
  */
 function setupScheduleEvents(container) {
+  // Semester tabs (HK1 / HK2 / HK3 / ...)
+  container.querySelectorAll('.btn-semester-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextSem = btn.getAttribute('data-semester');
+      if (!nextSem || nextSem === currentSemesterId) return;
+      currentSemesterId = nextSem;
+      currentSubjectFilter = 'all';
+      currentWeekNumber = getCurrentWeekNumber(new Date(), currentSemesterId);
+      renderSchedule();
+    });
+  });
+
+  // Empty-semester quick buttons
+  const btnEmptySync = container.querySelector('#btn-empty-sync-sem');
+  if (btnEmptySync) {
+    btnEmptySync.addEventListener('click', () => openVluSyncModal(currentSemesterId));
+  }
+  const btnEmptyAdd = container.querySelector('#btn-empty-add-class');
+  if (btnEmptyAdd) {
+    btnEmptyAdd.addEventListener('click', () => openScheduleFormModal());
+  }
+
   // Week tabs
   container.querySelectorAll('.btn-week-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -717,7 +892,7 @@ function setupScheduleEvents(container) {
   const btnVluSync = container.querySelector('#btn-vlu-sync');
   if (btnVluSync) {
     btnVluSync.addEventListener('click', () => {
-      openVluSyncModal();
+      openVluSyncModal(currentSemesterId);
     });
   }
 
@@ -1090,9 +1265,12 @@ export function openScheduleFormModal(editingItem = null) {
       return;
     }
 
-    // Check conflict with other classes on the same day and week
+    const targetSemester = editingItem ? (editingItem.semester || currentSemesterId) : currentSemesterId;
+
+    // Check conflict with other classes on the same semester, day and week
     const conflicts = currentScheduleData.filter(s => {
       if (editingItem && s.id === editingItem.id) return false;
+      if ((s.semester || 'HK2') !== targetSemester) return false;
       if (s.week !== week || s.dayOfWeek !== dayOfWeek) return false;
       return isTimeOverlapping(startTime, endTime, s.startTime, s.endTime);
     });
@@ -1111,6 +1289,7 @@ export function openScheduleFormModal(editingItem = null) {
 
     const itemToSave = {
       id: editingItem ? editingItem.id : generateId(),
+      semester: targetSemester,
       week,
       subjectName,
       subjectCode,

@@ -412,7 +412,7 @@ async function shouldRunInitialSeed() {
   return initCheckPromise;
 }
 
-const CURRENT_SCHEDULE_VERSION = 'hk2_2627_vlu_v1';
+const CURRENT_SCHEDULE_VERSION = 'multi_sem_hk1_hk2_2627_v1';
 
 /**
  * Seed initial schedule on fresh DB, or perform a safe one-time migration to HK2 2026-2027.

@@ -6,7 +6,7 @@
  * touching user notes, mindmaps, tasks, exams, or grades.
  */
 
-import { getAll, saveItem, clearStore, getSetting, setSetting } from '../db.js';
+import { getAll, saveItem, deleteItem, getSetting, setSetting } from '../db.js';
 import { SUBJECT_COLORS, escapeHtml } from '../utils/helpers.js';
 import { openModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
@@ -91,14 +91,27 @@ function getColorForIndex(idx) {
   return palette[idx % palette.length];
 }
 
+function resolveSemesterId(payload, fallback = null) {
+  const candidates = [payload?.termCode, payload?.semesterId, payload?.semesterLabel, fallback];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const str = String(raw).normalize('NFC').trim();
+    const m = str.match(/(?:hk|học\s*kỳ)\s*0?(\d+)/i);
+    if (m) return `HK${parseInt(m[1], 10)}`;
+    if (/hè/i.test(str)) return 'HK3';
+  }
+  return 'HK2';
+}
+
 /**
  * Parse raw VLU JSON payload into StudyHub schedules, subjects, weekDateRanges, and semesterLabel
  */
-export function parseVluPayloadToStudyHub(payload) {
+export function parseVluPayloadToStudyHub(payload, fallbackSemesterId = null) {
   if (!payload || !Array.isArray(payload.weeks) || payload.weeks.length === 0) {
     throw new Error('Dữ liệu TKB VLU không hợp lệ hoặc không có tuần học nào.');
   }
 
+  const semesterId = resolveSemesterId(payload, fallbackSemesterId);
   const subjectColorMap = new Map();
   const subjectsMap = new Map();
   const schedules = [];
@@ -145,7 +158,8 @@ export function parseVluPayloadToStudyHub(payload) {
       if (vluWeek) noteParts.push(`Tuần VLU ${vluWeek}`);
 
       schedules.push({
-        id: `tkb_vlu_w${weekNum}_${slug}_${dayOfWeek}_${sIdx}`,
+        id: `tkb_${semesterId.toLowerCase()}_w${weekNum}_${slug}_${dayOfWeek}_${sIdx}`,
+        semester: semesterId,
         week: weekNum,
         vluWeek: Number(vluWeek) || weekNum,
         subjectName,
@@ -169,7 +183,7 @@ export function parseVluPayloadToStudyHub(payload) {
           credits: 3,
           lecturer,
           color,
-          description: `Đồng bộ tự động từ cổng đào tạo VLU (${classCode || subjectCode}).`,
+          description: `Đồng bộ tự động từ cổng đào tạo VLU (${semesterId} • ${classCode || subjectCode}).`,
           goals: 'A',
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
@@ -178,9 +192,10 @@ export function parseVluPayloadToStudyHub(payload) {
     });
   });
 
-  const semesterLabel = (payload.semesterLabel || '').normalize('NFC').trim() || null;
+  const semesterLabel = (payload.semesterLabel || '').normalize('NFC').trim() || `${semesterId.replace(/^HK/i, 'Học kỳ ')} • 2026-2027`;
 
   return {
+    semesterId,
     schedules,
     subjects: Array.from(subjectsMap.values()),
     weekDateRanges: Object.keys(weekDateRanges).length > 0 ? weekDateRanges : null,
@@ -191,13 +206,18 @@ export function parseVluPayloadToStudyHub(payload) {
 }
 
 /**
- * Apply parsed VLU sync payload into IndexedDB safely
+ * Apply parsed VLU sync payload into IndexedDB safely (ONLY replaces the synced semester, preserving all other semesters!)
  */
-export async function applyVluSyncPayload(payload) {
-  const parsed = parseVluPayloadToStudyHub(payload);
+export async function applyVluSyncPayload(payload, fallbackSemesterId = null) {
+  const parsed = parseVluPayloadToStudyHub(payload, fallbackSemesterId);
 
-  // 1. Replace schedules store with newly synced VLU schedule
-  await clearStore('schedules');
+  // 1. Replace ONLY schedules belonging to parsed.semesterId (keep HK1/HK2/HK3 separate!)
+  const existingSchedules = await getAll('schedules');
+  for (const item of existingSchedules) {
+    if ((item.semester || 'HK2') === parsed.semesterId) {
+      await deleteItem('schedules', item.id);
+    }
+  }
   for (const item of parsed.schedules) {
     await saveItem('schedules', item);
   }
@@ -211,16 +231,21 @@ export async function applyVluSyncPayload(payload) {
     }
   }
 
-  // 3. Persist metadata in settings
-  if (parsed.weekDateRanges) {
-    await setSetting('schedule_week_date_ranges', parsed.weekDateRanges);
-  }
-  if (parsed.semesterLabel) {
-    await setSetting('schedule_semester_label', parsed.semesterLabel);
-  }
+  // 3. Persist per-semester metadata in settings
+  const savedConfigs = (await getSetting('schedule_semester_configs')) || {};
+  const existingSemCfg = savedConfigs[parsed.semesterId] || {};
+  savedConfigs[parsed.semesterId] = {
+    id: parsed.semesterId,
+    shortLabel: parsed.semesterId.replace(/^HK/i, 'Học kỳ '),
+    label: parsed.semesterLabel || existingSemCfg.label || parsed.semesterId,
+    weekDateRanges: parsed.weekDateRanges
+      ? { ...(existingSemCfg.weekDateRanges || {}), ...parsed.weekDateRanges }
+      : (existingSemCfg.weekDateRanges || {})
+  };
+  await setSetting('schedule_semester_configs', savedConfigs);
+
   const syncTime = parsed.extractedAt || new Date().toISOString();
   await setSetting('vlu_last_sync_at', syncTime);
-  await setSetting('schedule_dataset_version', 'vlu_synced_' + Date.now());
   await setSetting('db_initialized', true);
 
   if (typeof onSyncedCallback === 'function') {
@@ -329,7 +354,10 @@ export function applySavedVluSemester(semesterKey) {
 /**
  * Open VLU Real-Time Sync Modal
  */
-export async function openVluSyncModal() {
+export async function openVluSyncModal(initialSemesterId = null) {
+  if (initialSemesterId) {
+    selectedSyncTerm = initialSemesterId;
+  }
   // Re-ping extension in case it was just enabled
   window.postMessage({ type: 'STUDYHUB_VLU_EXT_PING' }, '*');
 
@@ -582,8 +610,8 @@ export async function openVluSyncModal() {
     reader.onload = async (ev) => {
       try {
         const json = JSON.parse(ev.target.result);
-        const result = await applyVluSyncPayload(json);
-        showToast(`✅ Đã cập nhật ${result.schedules.length} buổi học (${result.totalWeeks} tuần) thành công!`, 'success', 4500);
+        const result = await applyVluSyncPayload(json, selectedSyncTerm);
+        showToast(`✅ Đã cập nhật ${result.semesterId}: ${result.schedules.length} buổi học (${result.totalWeeks} tuần)!`, 'success', 4500);
         modal.close();
       } catch (err) {
         console.error('Import VLU JSON error:', err);

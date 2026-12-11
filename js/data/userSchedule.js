@@ -1,9 +1,1225 @@
 /**
- * 16-Week University Schedule Dataset - VLU Portal HK2
- * Năm học: 2026-2027 • Học kỳ 2 (Tuần VLU 19–37, nghỉ Tết Tuần 21–23)
+ * Multi-Semester University Schedule Dataset - VLU Portal (2026-2027)
+ * Includes HK1 (76 sessions, 16 weeks) & HK2 (83 sessions, 16 weeks)
  */
 
 export const USER_16_WEEKS_SCHEDULE = [
+  {
+    "id": "tkb_1_kts",
+    "week": 1,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_1_kncdtc_t2",
+    "week": 1,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_1_htdk",
+    "week": 1,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_1_chvl",
+    "week": 1,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_1_tthcm",
+    "week": 1,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.03.03",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (CS3.J.03.03)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_kts",
+    "week": 2,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_kncdtc_t2",
+    "week": 2,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_kncdtc_online",
+    "week": 2,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_htdk",
+    "week": 2,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_chvl",
+    "week": 2,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_2_tthcm",
+    "week": 2,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (E-LEARNING)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_kts",
+    "week": 3,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_kncdtc_t2",
+    "week": 3,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_kncdtc_online",
+    "week": 3,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_htdk",
+    "week": 3,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_chvl",
+    "week": 3,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_3_tthcm",
+    "week": 3,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.03.03",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (CS3.J.03.03)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_kts",
+    "week": 4,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_kncdtc_t2",
+    "week": 4,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_kncdtc_online",
+    "week": 4,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_htdk",
+    "week": 4,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_chvl",
+    "week": 4,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_4_tthcm",
+    "week": 4,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "MS-TEAMS",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (MS-TEAMS)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_5_kts",
+    "week": 5,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_5_kncdtc_t2",
+    "week": 5,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_5_htdk",
+    "week": 5,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_5_chvl",
+    "week": 5,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_5_tthcm",
+    "week": 5,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "MS-TEAMS",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (MS-TEAMS)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_kts",
+    "week": 6,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_kncdtc_t2",
+    "week": 6,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_kncdtc_online",
+    "week": 6,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_htdk",
+    "week": 6,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_chvl",
+    "week": 6,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_6_tthcm",
+    "week": 6,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (E-LEARNING)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_7_kts",
+    "week": 7,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_7_kncdtc_t2",
+    "week": 7,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_7_htdk",
+    "week": 7,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_7_chvl",
+    "week": 7,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_7_tthcm",
+    "week": 7,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.03.03",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (CS3.J.03.03)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_kts",
+    "week": 8,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_kncdtc_t2",
+    "week": 8,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_kncdtc_online",
+    "week": 8,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_htdk",
+    "week": 8,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_chvl",
+    "week": 8,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_8_tthcm",
+    "week": 8,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (E-LEARNING)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_kts",
+    "week": 9,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_kncdtc_t2",
+    "week": 9,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_kncdtc_online",
+    "week": 9,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 8,
+    "period": "Tiết 1-3",
+    "startTime": "07:00",
+    "endTime": "09:15",
+    "room": "E-LEARNING",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Học trực tuyến qua hệ thống E-Learning",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_htdk",
+    "week": 9,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_chvl",
+    "week": 9,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_9_tthcm",
+    "week": 9,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.03.03",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (CS3.J.03.03)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_10_kts",
+    "week": 10,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_01",
+    "dayOfWeek": 2,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.06.11",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_01 (Lý thuyết)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_10_kncdtc_t2",
+    "week": 10,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_10_htdk",
+    "week": 10,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_10_chvl",
+    "week": 10,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_10_tthcm",
+    "week": 10,
+    "subjectName": "Tư tưởng Hồ Chí Minh",
+    "subjectCode": "71POLH10042",
+    "classCode": "261_71POLH10042_25",
+    "dayOfWeek": 6,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "MS-TEAMS",
+    "lecturer": "Nguyễn Văn Đạo",
+    "color": "rose",
+    "notes": "Lớp: 261_71POLH10042_25 (MS-TEAMS)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_11_kts_th",
+    "week": 11,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_11_kncdtc_t2",
+    "week": 11,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_11_htdk",
+    "week": 11,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_11_chvl",
+    "week": 11,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_12_kts_th",
+    "week": 12,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_12_kncdtc_t2",
+    "week": 12,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_12_htdk",
+    "week": 12,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_12_chvl",
+    "week": 12,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_13_kts_th",
+    "week": 13,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_13_kncdtc_t2",
+    "week": 13,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_13_htdk",
+    "week": 13,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_13_chvl",
+    "week": 13,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_14_kts_th",
+    "week": 14,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_14_kncdtc_t2",
+    "week": 14,
+    "subjectName": "Kỹ năng công dân toàn cầu",
+    "subjectCode": "71SSK110023",
+    "classCode": "261_71SSK110023_11",
+    "dayOfWeek": 2,
+    "period": "Tiết 7-9",
+    "startTime": "13:00",
+    "endTime": "15:15",
+    "room": "CS3.J.04.01",
+    "lecturer": "Nguyễn Thị Hoa",
+    "color": "purple",
+    "notes": "Lớp: 261_71SSK110023_11",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_14_htdk",
+    "week": 14,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_14_chvl",
+    "week": 14,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_15_kts_th",
+    "week": 15,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_15_htdk",
+    "week": 15,
+    "subjectName": "Hệ thống và điều khiển",
+    "subjectCode": "71ELEC30163",
+    "classCode": "261_71ELEC30163_03",
+    "dayOfWeek": 3,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Dương Văn Khải",
+    "color": "emerald",
+    "notes": "Lớp: 261_71ELEC30163_03",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_15_chvl",
+    "week": 15,
+    "subjectName": "Cơ học vật liệu",
+    "subjectCode": "71MECA30023",
+    "classCode": "261_71MECA30023_01",
+    "dayOfWeek": 6,
+    "period": "Tiết 4-6",
+    "startTime": "09:30",
+    "endTime": "11:45",
+    "room": "CS3.F.09.02",
+    "lecturer": "Ngô Thị Hoa",
+    "color": "amber",
+    "notes": "Lớp: 261_71MECA30023_01",
+    "semester": "HK1"
+  },
+  {
+    "id": "tkb_16_kts_th",
+    "week": 16,
+    "subjectName": "Kỹ thuật số",
+    "subjectCode": "71ELEC30083",
+    "classCode": "261_71ELEC30083_0102",
+    "dayOfWeek": 7,
+    "period": "Tiết 7-11",
+    "startTime": "13:00",
+    "endTime": "17:15",
+    "room": "CS3.F.01.02",
+    "lecturer": "Lê Nguyễn Hòa Bình",
+    "color": "sky",
+    "notes": "Lớp: 261_71ELEC30083_0102 (Thực hành)",
+    "semester": "HK1"
+  },
   {
     "id": "tkb_hk2_1_atld",
     "week": 1,
@@ -18,7 +1234,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 19"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 19",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_1_ctm",
@@ -34,7 +1251,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 19"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 19",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_1_lsd",
@@ -50,7 +1268,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.08.01",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 19"
+    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 19",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_1_ttnt",
@@ -66,7 +1285,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 19"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 19",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_1_nlm",
@@ -82,7 +1302,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 19"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 19",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_atld",
@@ -98,7 +1319,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 20"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_ctm",
@@ -114,7 +1336,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 20"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_lsd",
@@ -130,7 +1353,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "MS-TEAMS",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 20"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_vdk",
@@ -146,7 +1370,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 20"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_ttnt",
@@ -162,7 +1387,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 20"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_2_nlm",
@@ -178,7 +1404,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 20"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 20",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_atld",
@@ -194,7 +1421,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 24"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_ctm",
@@ -210,7 +1438,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 24"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_lsd",
@@ -226,7 +1455,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.J.03.03",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 24"
+    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_vdk",
@@ -242,7 +1472,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 24"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_ttnt",
@@ -258,7 +1489,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 24"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_3_nlm",
@@ -274,7 +1506,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 24"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 24",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_atld",
@@ -290,7 +1523,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 25"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_ctm",
@@ -306,7 +1540,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 25"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_lsd",
@@ -322,7 +1557,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "E-LEARNING",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 25"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_vdk",
@@ -338,7 +1574,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 25"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_ttnt",
@@ -354,7 +1591,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 25"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_4_nlm",
@@ -370,7 +1608,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 25"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 25",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_atld",
@@ -386,7 +1625,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 26"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_ctm",
@@ -402,7 +1642,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 26"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_lsd",
@@ -418,7 +1659,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.J.03.03",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 26"
+    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_vdk",
@@ -434,7 +1676,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 26"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_ttnt",
@@ -450,7 +1693,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 26"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_5_nlm",
@@ -466,7 +1710,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 26"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 26",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_atld",
@@ -482,7 +1727,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 27"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_ctm",
@@ -498,7 +1744,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 27"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_lsd",
@@ -514,7 +1761,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "MS-TEAMS",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 27"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_vdk",
@@ -530,7 +1778,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 27"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_ttnt",
@@ -546,7 +1795,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 27"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_6_nlm",
@@ -562,7 +1812,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 27"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 27",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_atld",
@@ -578,7 +1829,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 28"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_ctm",
@@ -594,7 +1846,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 28"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_lsd",
@@ -610,7 +1863,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "E-LEARNING",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 28"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_vdk",
@@ -626,7 +1880,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 28"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_ttnt",
@@ -642,7 +1897,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 28"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_7_nlm",
@@ -658,7 +1914,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 28"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 28",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_atld",
@@ -674,7 +1931,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 29"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_ctm",
@@ -690,7 +1948,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 29"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_lsd",
@@ -706,7 +1965,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "MS-TEAMS",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 29"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (MS-TEAMS) • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_vdk",
@@ -722,7 +1982,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 29"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_ttnt",
@@ -738,7 +1999,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 29"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_8_nlm",
@@ -754,7 +2016,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 29"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 29",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_atld",
@@ -770,7 +2033,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 30"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_thvdk",
@@ -786,7 +2050,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 30"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_ctm",
@@ -802,7 +2067,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 30"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_lsd",
@@ -818,7 +2084,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.J.03.03",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 30"
+    "notes": "Lớp: 262_71POLC10052_32 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_vdk",
@@ -834,7 +2101,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 30"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_ttnt",
@@ -850,7 +2118,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 30"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_9_nlm",
@@ -866,7 +2135,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 30"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 30",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_atld",
@@ -882,7 +2152,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "amber",
-    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 31"
+    "notes": "Lớp: 262_71MECA30102_01 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_thvdk",
@@ -898,7 +2169,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 31"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_ctm",
@@ -914,7 +2186,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 31"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_lsd",
@@ -930,7 +2203,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "E-LEARNING",
     "lecturer": "Chưa cập nhật",
     "color": "rose",
-    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 31"
+    "notes": "Lớp: 262_71POLC10052_32 • Học trực tuyến (E-LEARNING) • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_vdk",
@@ -946,7 +2220,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 31"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_ttnt",
@@ -962,7 +2237,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 31"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_10_nlm",
@@ -978,7 +2254,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 31"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 31",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_11_thvdk",
@@ -994,7 +2271,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 32"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 32",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_11_ctm",
@@ -1010,7 +2288,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 32"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 32",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_11_vdk",
@@ -1026,7 +2305,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 32"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 32",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_11_nlm",
@@ -1042,7 +2322,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 32"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 32",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_12_thvdk",
@@ -1058,7 +2339,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 33"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 33",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_12_ctm",
@@ -1074,7 +2356,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 33"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 33",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_12_vdk",
@@ -1090,7 +2373,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 33"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 33",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_12_ttnt",
@@ -1106,7 +2390,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 33"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 33",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_12_nlm",
@@ -1122,7 +2407,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 33"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 33",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_13_thvdk",
@@ -1138,7 +2424,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 34"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 34",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_13_ctm",
@@ -1154,7 +2441,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 34"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 34",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_13_vdk",
@@ -1170,7 +2458,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 34"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 34",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_13_nlm",
@@ -1186,7 +2475,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 34"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 34",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_14_thvdk",
@@ -1202,7 +2492,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.01.02",
     "lecturer": "Trần Quang Huy",
     "color": "teal",
-    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 35"
+    "notes": "Lớp: 262_71ELEC40371_03 • Tuần VLU 35",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_14_ctm",
@@ -1218,7 +2509,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 35"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 35",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_14_vdk",
@@ -1234,7 +2526,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 35"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 35",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_14_ttnt",
@@ -1250,7 +2543,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.G.09.23",
     "lecturer": "Diệp Quốc Bảo",
     "color": "purple",
-    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 35"
+    "notes": "Lớp: 262_71DSAI30013_02 • Tuần VLU 35",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_14_nlm",
@@ -1266,7 +2560,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 35"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 35",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_15_ctm",
@@ -1282,7 +2577,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.11.02",
     "lecturer": "Ngô Thị Hoa",
     "color": "indigo",
-    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 36"
+    "notes": "Lớp: 262_71MECA41043_01 • Tuần VLU 36",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_15_vdk",
@@ -1298,7 +2594,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 36"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 36",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_15_nlm",
@@ -1314,7 +2611,8 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.10.02",
     "lecturer": "Tăng Hà Minh Quân",
     "color": "emerald",
-    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 36"
+    "notes": "Lớp: 262_71MECA41033_01 • Tuần VLU 36",
+    "semester": "HK2"
   },
   {
     "id": "tkb_hk2_16_vdk",
@@ -1330,6 +2628,7 @@ export const USER_16_WEEKS_SCHEDULE = [
     "room": "CS3.F.09.02",
     "lecturer": "Trần Quang Huy",
     "color": "sky",
-    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 37"
+    "notes": "Lớp: 262_71ELEC40363_01 • Tuần VLU 37",
+    "semester": "HK2"
   }
 ];
