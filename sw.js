@@ -3,7 +3,7 @@
  * Enables installability (Add to Home Screen) and full offline operation.
  */
 
-const CACHE_NAME = 'studyhub-cache-v3';
+const CACHE_NAME = 'studyhub-cache-v4';
 
 const STATIC_ASSETS = [
   './',
@@ -24,6 +24,7 @@ const STATIC_ASSETS = [
   './js/modules/dashboard.js',
   './js/modules/subjects.js',
   './js/modules/schedule.js',
+  './js/modules/vluSync.js',
   './js/modules/tasks.js',
   './js/modules/notes.js',
   './js/modules/mindmap.js',

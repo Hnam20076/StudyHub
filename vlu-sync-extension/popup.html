@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyHub VLU Sync</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #059669; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      min-height: 16px;
+    }
+    .links {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 7px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .link-btn:hover { background: #334155; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">S</div>
+    <div>
+      <h1>StudyHub VLU Sync</h1>
+      <div class="sub">Đồng bộ TKB thời gian thực từ VLU</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <span style="color:#94a3b8;">Đồng bộ gần nhất:</span>
+      <strong id="last-sync">Chưa đồng bộ</strong>
+    </div>
+    <div class="row">
+      <span style="color:#94a3b8;">Tự động mỗi 6 giờ:</span>
+      <input type="checkbox" id="toggle-auto-sync" />
+    </div>
+  </div>
+
+  <button id="btn-sync-now" class="btn">🔄 Đồng bộ TKB VLU ngay</button>
+  <div id="status-text" class="status"></div>
+
+  <div class="links">
+    <a class="link-btn" href="https://hnam20076.github.io/StudyHub/" target="_blank">Mở StudyHub</a>
+    <a class="link-btn" href="https://online.vlu.edu.vn/Home/Schedules" target="_blank">Mở Cổng VLU</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

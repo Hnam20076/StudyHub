@@ -3,7 +3,8 @@
  * Supports 16-Week Navigator, Week view, Day view, Subject filters, E-Learning/MS-Teams badges, Real-time auto-sync, and Add/Edit/Delete.
  */
 
-import { getAll, saveItem, deleteItem } from '../db.js';
+import { getAll, saveItem, deleteItem, getSetting } from '../db.js';
+import { initVluSyncBridge, openVluSyncModal } from './vluSync.js';
 import {
   generateId,
   getCurrentVnDay,
@@ -101,13 +102,20 @@ let currentViewMode = 'week'; // 'week' | 'day'
 let currentWeekNumber = getCurrentWeekNumber(); // 1 to 16, or 'all'
 let currentSelectedDay = getCurrentVnDay(); // 2 to 8
 let currentSubjectFilter = 'all';
+let currentSemesterLabel = 'Học kỳ 2 • 2026-2027';
 let realtimeTickerId = null;
 
 export async function initScheduleModule() {
   await loadSchedules();
+  currentWeekNumber = getCurrentWeekNumber();
   renderSchedule();
   setupKeyboardShortcuts();
   startScheduleRealtimeTicker();
+  initVluSyncBridge(async () => {
+    await loadSchedules();
+    currentWeekNumber = getCurrentWeekNumber();
+    renderSchedule();
+  });
 }
 
 function startScheduleRealtimeTicker() {
@@ -132,12 +140,20 @@ function startScheduleRealtimeTicker() {
 export async function loadSchedules() {
   currentScheduleData = await getAll('schedules');
   try {
-    const [notes, mindmaps] = await Promise.all([
+    const [notes, mindmaps, customRanges, customSemLabel] = await Promise.all([
       getAll('notes'),
-      getAll('mindmaps')
+      getAll('mindmaps'),
+      getSetting('schedule_week_date_ranges'),
+      getSetting('schedule_semester_label')
     ]);
     linkedNotes = (notes || []).filter(n => !n.deletedAt);
     linkedMindmaps = (mindmaps || []).filter(m => !m.deletedAt);
+    if (customRanges && typeof customRanges === 'object' && Object.keys(customRanges).length > 0) {
+      Object.assign(WEEK_DATE_RANGES, customRanges);
+    }
+    if (customSemLabel) {
+      currentSemesterLabel = customSemLabel;
+    }
   } catch (err) {
     console.warn('Không thể nạp dữ liệu liên kết:', err);
   }
@@ -216,7 +232,7 @@ export function renderSchedule() {
           </div>
           <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Thời khóa biểu 16 Tuần</h2>
           <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            Học kỳ 2 • 2026-2027
+            ${escapeHtml(currentSemesterLabel)}
           </span>
         </div>
         <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -247,6 +263,12 @@ export function renderSchedule() {
           <option value="all">Tất cả môn học (${uniqueSubjects.length} môn)</option>
           ${uniqueSubjects.map(sub => `<option value="${escapeHtml(sub)}" ${currentSubjectFilter === sub ? 'selected' : ''}>${escapeHtml(sub)}</option>`).join('')}
         </select>
+
+        <!-- Sync VLU Button -->
+        <button id="btn-vlu-sync" class="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-medium text-xs md:text-sm rounded-xl shadow-sm transition cursor-pointer" title="Đồng bộ thời khóa biểu trực tiếp từ cổng VLU">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Đồng bộ VLU</span>
+        </button>
 
         <!-- Add Class Button -->
         <button id="btn-add-class" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-medium text-xs md:text-sm rounded-xl shadow-sm transition">
@@ -688,6 +710,14 @@ function setupScheduleEvents(container) {
     filterSelect.addEventListener('change', (e) => {
       currentSubjectFilter = e.target.value;
       renderSchedule();
+    });
+  }
+
+  // VLU Sync button
+  const btnVluSync = container.querySelector('#btn-vlu-sync');
+  if (btnVluSync) {
+    btnVluSync.addEventListener('click', () => {
+      openVluSyncModal();
     });
   }
 
