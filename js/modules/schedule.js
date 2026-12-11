@@ -1,6 +1,6 @@
 /**
- * Schedule (Thời khóa biểu) Module - 16 Tuần Học Kỳ 1 (2025-2026)
- * Supports 16-Week Navigator, Week view, Day view, Subject filters, E-Learning/MS-Teams badges, and Add/Edit/Delete.
+ * Schedule (Thời khóa biểu) Module - 16 Tuần Học Kỳ 2 (2026-2027)
+ * Supports 16-Week Navigator, Week view, Day view, Subject filters, E-Learning/MS-Teams badges, Real-time auto-sync, and Add/Edit/Delete.
  */
 
 import { getAll, saveItem, deleteItem } from '../db.js';
@@ -21,22 +21,22 @@ import { openModal, confirmDialog } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
 export const WEEK_DATE_RANGES = {
-  1: '07/09/2026 - 13/09/2026',
-  2: '14/09/2026 - 20/09/2026',
-  3: '21/09/2026 - 27/09/2026',
-  4: '28/09/2026 - 04/10/2026',
-  5: '05/10/2026 - 11/10/2026',
-  6: '12/10/2026 - 18/10/2026',
-  7: '19/10/2026 - 25/10/2026',
-  8: '26/10/2026 - 01/11/2026',
-  9: '02/11/2026 - 08/11/2026',
-  10: '09/11/2026 - 15/11/2026',
-  11: '16/11/2026 - 22/11/2026',
-  12: '23/11/2026 - 29/11/2026',
-  13: '30/11/2026 - 06/12/2026',
-  14: '07/12/2026 - 13/12/2026',
-  15: '14/12/2026 - 20/12/2026',
-  16: '21/12/2026 - 27/12/2026'
+  1: '11/01/2027 - 17/01/2027',
+  2: '18/01/2027 - 24/01/2027',
+  3: '15/02/2027 - 21/02/2027',
+  4: '22/02/2027 - 28/02/2027',
+  5: '01/03/2027 - 07/03/2027',
+  6: '08/03/2027 - 14/03/2027',
+  7: '15/03/2027 - 21/03/2027',
+  8: '22/03/2027 - 28/03/2027',
+  9: '29/03/2027 - 04/04/2027',
+  10: '05/04/2027 - 11/04/2027',
+  11: '12/04/2027 - 18/04/2027',
+  12: '19/04/2027 - 25/04/2027',
+  13: '26/04/2027 - 02/05/2027',
+  14: '03/05/2027 - 09/05/2027',
+  15: '10/05/2027 - 16/05/2027',
+  16: '17/05/2027 - 23/05/2027'
 };
 
 /**
@@ -44,6 +44,7 @@ export const WEEK_DATE_RANGES = {
  * Boundary rules:
  * - If today is before start of Week 1 -> returns 1
  * - If today is after end of Week 16 -> returns 16
+ * - If today falls in a holiday gap (e.g. Tết break between Week 2 & Week 3) -> returns the next upcoming week
  * - Otherwise returns the week number (1 - 16) containing today
  *
  * @param {Date} [targetDate=new Date()]
@@ -74,7 +75,7 @@ export function getCurrentWeekNumber(targetDate = new Date()) {
     return 16;
   }
 
-  // Search through weeks 1 to 16
+  // Search through weeks 1 to 16 (and return next upcoming week if in a holiday gap)
   for (let w = 1; w <= 16; w++) {
     const rangeStr = WEEK_DATE_RANGES[w];
     if (!rangeStr) continue;
@@ -83,6 +84,9 @@ export function getCurrentWeekNumber(targetDate = new Date()) {
     const endTime = parseDateParts(endStr, true);
 
     if (targetTime >= startTime && targetTime <= endTime) {
+      return w;
+    }
+    if (targetTime < startTime) {
       return w;
     }
   }
@@ -97,11 +101,32 @@ let currentViewMode = 'week'; // 'week' | 'day'
 let currentWeekNumber = getCurrentWeekNumber(); // 1 to 16, or 'all'
 let currentSelectedDay = getCurrentVnDay(); // 2 to 8
 let currentSubjectFilter = 'all';
+let realtimeTickerId = null;
 
 export async function initScheduleModule() {
   await loadSchedules();
   renderSchedule();
   setupKeyboardShortcuts();
+  startScheduleRealtimeTicker();
+}
+
+function startScheduleRealtimeTicker() {
+  if (realtimeTickerId) return;
+  let lastDay = getCurrentVnDay();
+  realtimeTickerId = setInterval(() => {
+    const view = document.getElementById('schedule-view');
+    if (!view || view.classList.contains('hidden')) return;
+    const modalContainer = document.getElementById('modal-container');
+    if (modalContainer && modalContainer.children.length > 0) return;
+
+    const nowDay = getCurrentVnDay();
+    if (nowDay !== lastDay) {
+      lastDay = nowDay;
+      currentSelectedDay = nowDay;
+      currentWeekNumber = getCurrentWeekNumber();
+    }
+    renderSchedule();
+  }, 60 * 1000);
 }
 
 export async function loadSchedules() {
@@ -191,7 +216,7 @@ export function renderSchedule() {
           </div>
           <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Thời khóa biểu 16 Tuần</h2>
           <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            Học kỳ 1 • 2026-2027
+            Học kỳ 2 • 2026-2027
           </span>
         </div>
         <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -219,7 +244,7 @@ export function renderSchedule() {
 
         <!-- Filter by Subject -->
         <select id="filter-subject" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs md:text-sm rounded-xl px-3 py-2 outline-none focus:border-indigo-500">
-          <option value="all">Tất cả môn học (5 môn)</option>
+          <option value="all">Tất cả môn học (${uniqueSubjects.length} môn)</option>
           ${uniqueSubjects.map(sub => `<option value="${escapeHtml(sub)}" ${currentSubjectFilter === sub ? 'selected' : ''}>${escapeHtml(sub)}</option>`).join('')}
         </select>
 

@@ -22,7 +22,7 @@ import {
   getColorById,
   escapeHtml
 } from '../utils/helpers.js';
-import { openScheduleFormModal } from './schedule.js';
+import { openScheduleFormModal, getCurrentWeekNumber } from './schedule.js';
 import { openTaskFormModal } from './tasks.js';
 import { openSubjectDetailModal } from './subjects.js';
 import { calculateSubjectFinal, convertScoreToGrade } from './grades.js';
@@ -79,8 +79,11 @@ export async function renderDashboard(onNavigate) {
   const todayStr = now.toISOString().split('T')[0];
   const currentMinutes = timeToMinutes(formatTimeHM(now));
 
-  // 2. Class calculations
-  const todayClasses = schedules
+  // 2. Class calculations (filtered by current academic week for real-time accuracy)
+  const currentWeek = getCurrentWeekNumber(now);
+  const currentWeekSchedules = schedules.filter(s => s.week === undefined || s.week === currentWeek);
+
+  const todayClasses = currentWeekSchedules
     .filter(s => s.dayOfWeek === currentVnDay)
     .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
 
@@ -100,11 +103,11 @@ export async function renderDashboard(onNavigate) {
   }
 
   let nextUpcomingAnyDay = null;
-  if (!ongoingClass && !nextClass && schedules.length > 0) {
+  if (!ongoingClass && !nextClass && currentWeekSchedules.length > 0) {
     for (let offset = 1; offset <= 7; offset++) {
       let targetDay = currentVnDay + offset;
       if (targetDay > 8) targetDay = targetDay - 7;
-      const classesOnDay = schedules
+      const classesOnDay = currentWeekSchedules
         .filter(s => s.dayOfWeek === targetDay)
         .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
 

@@ -412,24 +412,28 @@ async function shouldRunInitialSeed() {
   return initCheckPromise;
 }
 
+const CURRENT_SCHEDULE_VERSION = 'hk2_2627_vlu_v1';
+
 /**
- * Seed initial sample schedule if database is freshly empty
+ * Seed initial schedule on fresh DB, or perform a safe one-time migration to HK2 2026-2027.
+ * Once schedule_dataset_version === CURRENT_SCHEDULE_VERSION, never re-seeds even if user clears all schedules.
  */
 export async function seedInitialScheduleIfEmpty() {
   const canSeed = await shouldRunInitialSeed();
-  if (!canSeed) {
+  const currentVersion = await getSetting('schedule_dataset_version');
+
+  if (!canSeed && currentVersion === CURRENT_SCHEDULE_VERSION) {
     return getAll('schedules');
   }
 
-  // Clear older placeholder schedules
+  // Clear older semester schedules and load HK2 16-week VLU schedule (83 sessions)
   await clearStore('schedules');
 
-  // Load all 76 sessions across 16 weeks
   for (const item of USER_16_WEEKS_SCHEDULE) {
     await saveItem('schedules', item);
   }
 
-  await setSetting('schedule_dataset_version', '16_weeks_pdf_verified_2627');
+  await setSetting('schedule_dataset_version', CURRENT_SCHEDULE_VERSION);
   await setSetting('db_initialized', true);
   return USER_16_WEEKS_SCHEDULE;
 }
@@ -779,82 +783,119 @@ export async function deleteAttachmentsByEntity(entityType, entityId) {
   }
 }
 
+const CURRENT_SUBJECTS_VERSION = 'hk2_2627_vlu_v1';
+
 /**
- * Seed initial university subjects if freshly empty
+ * Seed initial university subjects if freshly empty, or safely upsert HK2 subjects once
+ * without overwriting or deleting any existing user subjects.
  */
 export async function seedInitialSubjectsIfEmpty() {
   const canSeed = await shouldRunInitialSeed();
-  if (!canSeed) {
+  const currentSubVer = await getSetting('subjects_dataset_version');
+
+  if (!canSeed && currentSubVer === CURRENT_SUBJECTS_VERSION) {
     return getAll('subjects');
   }
 
-  const INITIAL_SUBJECTS = [
+  const nowIso = new Date().toISOString();
+  const HK2_SUBJECTS = [
     {
-      id: 'sub_71ELEC30083',
-      code: '71ELEC30083',
-      name: 'Kỹ thuật số',
-      credits: 3,
-      lecturer: 'Lê Nguyễn Hòa Bình',
-      color: 'sky',
-      description: 'Học phần cơ sở ngành về mạch số, logic tổ hợp, tuần tự và thiết kế hệ thống số.',
-      goals: 'A',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    },
-    {
-      id: 'sub_71SSK110023',
-      code: '71SSK110023',
-      name: 'Kỹ năng công dân toàn cầu',
+      id: 'sub_71MECA30102',
+      code: '71MECA30102',
+      name: 'An toàn lao động',
       credits: 2,
-      lecturer: 'Nguyễn Thị Hoa',
-      color: 'purple',
-      description: 'Phát triển kỹ năng giao tiếp, tư duy phản biện, làm việc nhóm và năng lực thích ứng quốc tế.',
-      goals: 'A',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    },
-    {
-      id: 'sub_71ELEC30163',
-      code: '71ELEC30163',
-      name: 'Hệ thống và điều khiển',
-      credits: 3,
-      lecturer: 'Dương Văn Khải',
-      color: 'emerald',
-      description: 'Lý thuyết điều khiển tự động, mô hình hàm truyền, phân tích ổn định và thiết kế bộ điều khiển PID.',
-      goals: 'A',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    },
-    {
-      id: 'sub_71MECA30023',
-      code: '71MECA30023',
-      name: 'Cơ học vật liệu',
-      credits: 3,
-      lecturer: 'Huỳnh Văn Kiểm',
+      lecturer: 'Ngô Thị Hoa',
       color: 'amber',
-      description: 'Trạng thái ứng suất, biến dạng, độ bền của thanh, dầm và kết cấu chịu lực.',
-      goals: 'B+',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
+      description: 'Nguyên tắc an toàn lao động, vệ sinh công nghiệp và phòng chống tai nạn trong sản xuất cơ khí - điện.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
     },
     {
-      id: 'sub_71POLH10042',
-      code: '71POLH10042',
-      name: 'Tư tưởng Hồ Chí Minh',
-      credits: 2,
-      lecturer: 'Đoàn Thị Hà',
-      color: 'rose',
-      description: 'Nguồn gốc, quá trình hình thành, nội dung cơ bản của tư tưởng Hồ Chí Minh và sự vận dụng vào thực tiễn Việt Nam.',
+      id: 'sub_71MECA41043',
+      code: '71MECA41043',
+      name: 'Chi tiết máy',
+      credits: 3,
+      lecturer: 'Ngô Thị Hoa',
+      color: 'indigo',
+      description: 'Tính toán thiết kế các chi tiết máy cơ bản: mối ghép, bộ truyền cơ khí, trục và ổ lăn.',
       goals: 'A',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
+      createdAt: nowIso,
+      updatedAt: nowIso
+    },
+    {
+      id: 'sub_71POLC10052',
+      code: '71POLC10052',
+      name: 'Lịch sử Đảng Cộng sản Việt Nam',
+      credits: 2,
+      lecturer: 'Chưa cập nhật',
+      color: 'rose',
+      description: 'Quá trình ra đời, lãnh đạo cách mạng và đường lối đổi mới của Đảng Cộng sản Việt Nam.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
+    },
+    {
+      id: 'sub_71DSAI30013',
+      code: '71DSAI30013',
+      name: 'Trí tuệ nhân tạo',
+      credits: 3,
+      lecturer: 'Diệp Quốc Bảo',
+      color: 'purple',
+      description: 'Các thuật toán tìm kiếm, biểu diễn tri thức, học máy cơ bản và ứng dụng AI trong kỹ thuật.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
+    },
+    {
+      id: 'sub_71MECA41033',
+      code: '71MECA41033',
+      name: 'Nguyên lý máy',
+      credits: 3,
+      lecturer: 'Tăng Hà Minh Quân',
+      color: 'emerald',
+      description: 'Cấu trúc, động học và động lực học của các cơ cấu và máy.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
+    },
+    {
+      id: 'sub_71ELEC40363',
+      code: '71ELEC40363',
+      name: 'Kỹ thuật vi điều khiển',
+      credits: 3,
+      lecturer: 'Trần Quang Huy',
+      color: 'sky',
+      description: 'Kiến trúc vi điều khiển, lập trình ngoại vi, ngắt, timer, ADC và giao tiếp truyền thông.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
+    },
+    {
+      id: 'sub_71ELEC40371',
+      code: '71ELEC40371',
+      name: 'Thực hành Vi điều khiển',
+      credits: 1,
+      lecturer: 'Trần Quang Huy',
+      color: 'teal',
+      description: 'Thực hành lắp mạch, nạp chương trình và điều khiển thiết bị ngoại vi với vi điều khiển.',
+      goals: 'A',
+      createdAt: nowIso,
+      updatedAt: nowIso
     }
   ];
 
-  for (const sub of INITIAL_SUBJECTS) {
-    await saveItem('subjects', sub);
+  const existingSubjects = await getAll('subjects');
+  const existingCodes = new Set(existingSubjects.map(s => s.code));
+
+  for (const sub of HK2_SUBJECTS) {
+    if (!existingCodes.has(sub.code)) {
+      await saveItem('subjects', sub);
+    }
   }
-  return INITIAL_SUBJECTS;
+
+  await setSetting('subjects_dataset_version', CURRENT_SUBJECTS_VERSION);
+  return getAll('subjects');
 }
 
 /**
