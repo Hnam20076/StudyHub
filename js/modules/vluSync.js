@@ -30,6 +30,10 @@ const VLU_PERIOD_END = {
 
 let extensionConnected = false;
 let extensionVersion = null;
+let extensionSavedSemesters = [];
+let extensionActiveSemesterKey = null;
+let extensionAvailableTerms = null;
+let selectedSyncTerm = 'HK2';
 let bridgeInitialized = false;
 let onSyncedCallback = null;
 let activeSyncModalUpdater = null;
@@ -241,8 +245,25 @@ export function initVluSyncBridge(onSynced) {
 
     if (msg.type === 'STUDYHUB_VLU_EXT_PONG') {
       extensionConnected = true;
-      extensionVersion = msg.version || '1.0.0';
-      if (activeSyncModalUpdater) activeSyncModalUpdater({ type: 'connected', version: extensionVersion });
+      extensionVersion = msg.version || '1.1.0';
+      if (Array.isArray(msg.savedSemesters)) {
+        extensionSavedSemesters = msg.savedSemesters;
+      }
+      if (msg.activeSemesterKey) {
+        extensionActiveSemesterKey = msg.activeSemesterKey;
+      }
+      if (msg.vluMeta && Array.isArray(msg.vluMeta.terms) && msg.vluMeta.terms.length > 0) {
+        extensionAvailableTerms = msg.vluMeta.terms;
+      }
+      if (activeSyncModalUpdater) {
+        activeSyncModalUpdater({
+          type: 'connected',
+          version: extensionVersion,
+          savedSemesters: extensionSavedSemesters,
+          activeSemesterKey: extensionActiveSemesterKey,
+          availableTerms: extensionAvailableTerms
+        });
+      }
       return;
     }
 
@@ -292,10 +313,17 @@ export function initVluSyncBridge(onSynced) {
 }
 
 /**
- * Trigger Extension sync directly
+ * Trigger Extension sync for a specific semester (HK1, HK2, HK3, ...)
  */
-export function requestVluExtensionSync() {
-  window.postMessage({ type: 'STUDYHUB_VLU_EXT_REQUEST_SYNC' }, '*');
+export function requestVluExtensionSync(targetTerm = selectedSyncTerm) {
+  window.postMessage({ type: 'STUDYHUB_VLU_EXT_REQUEST_SYNC', targetTerm }, '*');
+}
+
+/**
+ * Switch StudyHub to an already-synced semester cached in the Extension
+ */
+export function applySavedVluSemester(semesterKey) {
+  window.postMessage({ type: 'STUDYHUB_VLU_EXT_APPLY_SEMESTER', semesterKey }, '*');
 }
 
 /**
@@ -356,12 +384,23 @@ export async function openVluSyncModal() {
         </div>
       </div>
 
-      <!-- Option 1: One-Click Extension Sync -->
+      <!-- Option 1: Semester Picker + One-Click Extension Sync -->
       <div class="mb-4">
+        <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">Chọn học kỳ cần đồng bộ:</div>
+        <div id="vlu-modal-term-picker" class="flex flex-wrap gap-2 mb-3"></div>
+
         <button id="btn-trigger-vlu-ext-sync" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
           <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-          <span>Đồng bộ trực tiếp từ cổng VLU ngay</span>
+          <span id="btn-trigger-vlu-sync-label">Đồng bộ trực tiếp ${escapeHtml(selectedSyncTerm)} từ cổng VLU ngay</span>
         </button>
+
+        <!-- Saved Separate Semesters from Extension -->
+        <div id="vlu-modal-saved-semesters" class="hidden mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            Các học kỳ đã lưu riêng biệt (chuyển nhanh):
+          </div>
+          <div id="vlu-modal-saved-list" class="space-y-1.5"></div>
+        </div>
 
         <div id="vlu-ext-install-guide" class="${extensionConnected ? 'hidden' : ''} mt-3 p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
           <div class="font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
@@ -407,14 +446,87 @@ export async function openVluSyncModal() {
   const percentEl = wrapper.querySelector('#vlu-sync-percent');
   const barEl = wrapper.querySelector('#vlu-sync-bar');
   const btnSync = wrapper.querySelector('#btn-trigger-vlu-ext-sync');
+  const btnSyncLabel = wrapper.querySelector('#btn-trigger-vlu-sync-label');
+  const termPickerEl = wrapper.querySelector('#vlu-modal-term-picker');
+  const savedBoxEl = wrapper.querySelector('#vlu-modal-saved-semesters');
+  const savedListEl = wrapper.querySelector('#vlu-modal-saved-list');
+
+  const renderTermPicker = (terms) => {
+    if (!termPickerEl) return;
+    const list = Array.isArray(terms) && terms.length > 0
+      ? terms.map(t => t.code || t)
+      : ['HK1', 'HK2', 'HK3'];
+
+    termPickerEl.innerHTML = list.map(code => {
+      const isActive = code === selectedSyncTerm;
+      return `
+        <button type="button" data-term="${escapeHtml(code)}" class="btn-vlu-term-pick flex-1 min-w-[68px] px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+        }">
+          ${escapeHtml(code)}
+        </button>
+      `;
+    }).join('');
+
+    termPickerEl.querySelectorAll('.btn-vlu-term-pick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSyncTerm = btn.getAttribute('data-term') || 'HK2';
+        renderTermPicker(terms);
+        if (btnSyncLabel) {
+          btnSyncLabel.textContent = `Đồng bộ trực tiếp ${selectedSyncTerm} từ cổng VLU ngay`;
+        }
+      });
+    });
+  };
+
+  const renderSavedSemestersList = (list, activeKey) => {
+    if (!savedBoxEl || !savedListEl) return;
+    if (!Array.isArray(list) || list.length === 0) {
+      savedBoxEl.classList.add('hidden');
+      return;
+    }
+    savedBoxEl.classList.remove('hidden');
+    savedListEl.innerHTML = list.map(s => {
+      const isActive = s.semesterKey === activeKey;
+      return `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border ${isActive ? 'border-emerald-400' : 'border-slate-200 dark:border-slate-700'}">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(s.semesterLabel || s.termCode)}</div>
+            <div class="text-[10px] text-slate-400">${s.totalWeeks || 0} tuần • ${s.totalSessions || 0} buổi</div>
+          </div>
+          <button type="button" data-sem-key="${escapeHtml(s.semesterKey)}" class="btn-apply-saved-sem px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+            isActive
+              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+              : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+          }">
+            ${isActive ? 'Đang dùng' : 'Chuyển sang'}
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    savedListEl.querySelectorAll('.btn-apply-saved-sem').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-sem-key');
+        if (key) applySavedVluSemester(key);
+      });
+    });
+  };
+
+  renderTermPicker(extensionAvailableTerms);
+  renderSavedSemestersList(extensionSavedSemesters, extensionActiveSemesterKey);
 
   activeSyncModalUpdater = (evt) => {
     if (evt.type === 'connected') {
       if (badgeEl) {
         badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300';
-        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đã kết nối (v${escapeHtml(evt.version || '1.0.0')})`;
+        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đã kết nối (v${escapeHtml(evt.version || '1.1.0')})`;
       }
       if (guideEl) guideEl.classList.add('hidden');
+      if (evt.availableTerms) renderTermPicker(evt.availableTerms);
+      if (evt.savedSemesters) renderSavedSemestersList(evt.savedSemesters, evt.activeSemesterKey);
     } else if (evt.type === 'progress') {
       if (progressBox) progressBox.classList.remove('hidden');
       if (statusMsg) statusMsg.textContent = evt.message || 'Đang tải thời khóa biểu...';
@@ -455,10 +567,10 @@ export async function openVluSyncModal() {
     if (progressBox) progressBox.classList.remove('hidden');
     if (statusMsg) {
       statusMsg.className = 'font-medium text-indigo-600 dark:text-indigo-400';
-      statusMsg.textContent = 'Đang mở kết nối với cổng đào tạo VLU...';
+      statusMsg.textContent = `Đang mở kết nối tới cổng VLU để lấy ${selectedSyncTerm}...`;
     }
     if (barEl) barEl.style.width = '8%';
-    requestVluExtensionSync();
+    requestVluExtensionSync(selectedSyncTerm);
   });
 
   const fileInput = wrapper.querySelector('#input-vlu-json-file');

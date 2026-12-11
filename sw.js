@@ -3,7 +3,7 @@
  * Enables installability (Add to Home Screen) and full offline operation.
  */
 
-const CACHE_NAME = 'studyhub-cache-v4';
+const CACHE_NAME = 'studyhub-cache-v5';
 
 const STATIC_ASSETS = [
   './',

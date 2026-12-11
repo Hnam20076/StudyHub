@@ -1,6 +1,7 @@
 /**
  * StudyHub VLU Sync — Background Service Worker (Manifest V3)
- * Coordinates real-time schedule sync between online.vlu.edu.vn and StudyHub tabs.
+ * Distinguishes and stores multiple semesters (HK1, HK2, HK3, ...) separately,
+ * and coordinates real-time schedule sync between online.vlu.edu.vn and StudyHub tabs.
  */
 
 const VLU_SCHEDULES_URL = 'https://online.vlu.edu.vn/Home/Schedules';
@@ -13,22 +14,25 @@ const AUTO_SYNC_ALARM = 'studyhub_vlu_auto_sync';
 
 let isSyncing = false;
 
-// Setup periodic auto-sync alarm when enabled
 chrome.runtime.onInstalled.addListener(async () => {
   const { autoSyncEnabled } = await chrome.storage.local.get({ autoSyncEnabled: true });
   configureAutoSyncAlarm(autoSyncEnabled);
 });
 
-chrome.alarms.onAlarm.addListener((alarm) => {
+chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === AUTO_SYNC_ALARM) {
-    startVluSync({ silent: true });
+    const { selectedTerm, selectedYear } = await chrome.storage.local.get({
+      selectedTerm: 'HK2',
+      selectedYear: ''
+    });
+    startVluSync({ silent: true, targetTerm: selectedTerm, targetYear: selectedYear });
   }
 });
 
 function configureAutoSyncAlarm(enabled) {
   chrome.alarms.clear(AUTO_SYNC_ALARM, () => {
     if (enabled) {
-      chrome.alarms.create(AUTO_SYNC_ALARM, { periodInMinutes: 360 }); // Every 6 hours
+      chrome.alarms.create(AUTO_SYNC_ALARM, { periodInMinutes: 360 });
     }
   });
 }
@@ -73,7 +77,33 @@ function waitForTabComplete(tabId, timeoutMs = 20000) {
   });
 }
 
-async function startVluSync({ silent = false } = {}) {
+async function saveSemesterPayload(payload) {
+  const { syncedSemesters = {} } = await chrome.storage.local.get({ syncedSemesters: {} });
+  const semKey = payload.semesterKey || `${payload.yearText || 'current'}__${payload.termCode || 'HK2'}`;
+
+  syncedSemesters[semKey] = {
+    semesterKey: semKey,
+    termCode: payload.termCode || 'HK2',
+    yearText: payload.yearText || '',
+    semesterLabel: payload.semesterLabel || semKey,
+    totalWeeks: payload.totalWeeksWithSchedule || (payload.weeks ? payload.weeks.length : 0),
+    totalSessions: (payload.weeks || []).reduce((acc, w) => acc + (w.sessions ? w.sessions.length : 0), 0),
+    lastSyncAt: payload.extractedAt || new Date().toISOString(),
+    payload
+  };
+
+  await chrome.storage.local.set({
+    syncedSemesters,
+    activeSemesterKey: semKey,
+    selectedTerm: payload.termCode || 'HK2',
+    lastVluPayload: payload,
+    lastSyncAt: payload.extractedAt || new Date().toISOString()
+  });
+
+  return syncedSemesters[semKey];
+}
+
+async function startVluSync({ silent = false, targetTerm = null, targetYear = null } = {}) {
   if (isSyncing) {
     broadcastStatus({
       type: 'STUDYHUB_VLU_SYNC_PROGRESS',
@@ -88,14 +118,14 @@ async function startVluSync({ silent = false } = {}) {
   let createdTabId = null;
 
   try {
+    const labelTerm = targetTerm && targetTerm !== 'current' ? ` (${targetTerm})` : '';
     broadcastStatus({
       type: 'STUDYHUB_VLU_SYNC_PROGRESS',
-      message: 'Đang mở kết nối tới cổng đào tạo VLU...',
+      message: `Đang mở kết nối tới cổng đào tạo VLU${labelTerm}...`,
       current: 1,
       total: 20
     });
 
-    // Find an existing VLU Schedules tab or open one in background
     const existingTabs = await chrome.tabs.query({ url: 'https://online.vlu.edu.vn/Home/Schedules*' });
     let targetTab = existingTabs[0] || null;
 
@@ -109,35 +139,30 @@ async function startVluSync({ silent = false } = {}) {
       throw new Error('Không thể mở trang Cổng đào tạo VLU.');
     }
 
-    // Check if redirected to login page (Microsoft SSO / VLU Login)
     const currentTab = await chrome.tabs.get(targetTab.id);
     const currentUrl = currentTab.url || '';
     if (!currentUrl.includes('/Home/Schedules')) {
       if (!silent) {
-        // Bring login tab to foreground so user can sign in
         await chrome.tabs.update(targetTab.id, { active: true });
-        createdTabId = null; // Don't auto-close login tab
+        createdTabId = null;
       }
       throw new Error('Bạn chưa đăng nhập cổng VLU. Hãy đăng nhập trên tab vừa mở rồi bấm Đồng bộ lại!');
     }
 
-    // Wait briefly for content script to be ready
     await new Promise((r) => setTimeout(r, 1000));
 
-    // Request extraction from content-vlu.js
-    const response = await chrome.tabs.sendMessage(targetTab.id, { action: 'EXTRACT_VLU_SCHEDULE' });
+    const response = await chrome.tabs.sendMessage(targetTab.id, {
+      action: 'EXTRACT_VLU_SCHEDULE',
+      targetTerm: targetTerm || null,
+      targetYear: targetYear || null
+    });
 
     if (!response || !response.ok || !response.payload) {
       throw new Error((response && response.error) || 'Không đọc được dữ liệu thời khóa biểu từ VLU.');
     }
 
-    // Persist latest synced payload
-    await chrome.storage.local.set({
-      lastVluPayload: response.payload,
-      lastSyncAt: response.payload.extractedAt || new Date().toISOString()
-    });
+    await saveSemesterPayload(response.payload);
 
-    // Push immediately to all open StudyHub tabs
     broadcastStatus({
       type: 'STUDYHUB_VLU_SYNC_DATA',
       payload: response.payload
@@ -157,13 +182,40 @@ async function startVluSync({ silent = false } = {}) {
   }
 }
 
-// Listen for messages from StudyHub content script, VLU content script, and Popup
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg !== 'object') return;
 
   if (msg.action === 'REQUEST_VLU_SYNC') {
-    startVluSync({ silent: false });
+    const targetTerm = msg.targetTerm || null;
+    const targetYear = msg.targetYear || null;
+    if (targetTerm) {
+      chrome.storage.local.set({ selectedTerm: targetTerm });
+    }
+    startVluSync({ silent: false, targetTerm, targetYear });
     sendResponse({ started: true });
+    return true;
+  }
+
+  if (msg.action === 'APPLY_SAVED_SEMESTER' && msg.semesterKey) {
+    chrome.storage.local.get({ syncedSemesters: {} }, ({ syncedSemesters }) => {
+      const entry = syncedSemesters[msg.semesterKey];
+      if (!entry || !entry.payload) {
+        sendResponse({ ok: false, error: 'Chưa có dữ liệu cho học kỳ này.' });
+        return;
+      }
+      chrome.storage.local.set({
+        activeSemesterKey: msg.semesterKey,
+        selectedTerm: entry.termCode,
+        lastVluPayload: entry.payload,
+        lastSyncAt: entry.lastSyncAt
+      }).then(() => {
+        broadcastStatus({
+          type: 'STUDYHUB_VLU_SYNC_DATA',
+          payload: entry.payload
+        });
+        sendResponse({ ok: true });
+      });
+    });
     return true;
   }
 
@@ -177,11 +229,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return;
   }
 
+  if (msg.action === 'VLU_SAVE_META' && msg.meta) {
+    chrome.storage.local.set({ vluMeta: msg.meta });
+    return;
+  }
+
   if (msg.action === 'VLU_DIRECT_PUSH' && msg.payload) {
-    chrome.storage.local.set({
-      lastVluPayload: msg.payload,
-      lastSyncAt: msg.payload.extractedAt || new Date().toISOString()
-    }).then(() => {
+    saveSemesterPayload(msg.payload).then(() => {
       broadcastStatus({
         type: 'STUDYHUB_VLU_SYNC_DATA',
         payload: msg.payload

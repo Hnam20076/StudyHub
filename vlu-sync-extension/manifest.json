@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StudyHub VLU Sync",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tự động đồng bộ Thời khóa biểu trực tiếp từ Cổng thông tin đào tạo VLU (online.vlu.edu.vn) sang StudyHub theo thời gian thực.",
   "permissions": [
     "storage",

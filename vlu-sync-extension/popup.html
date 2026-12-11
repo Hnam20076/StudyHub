@@ -5,7 +5,7 @@
   <title>StudyHub VLU Sync</title>
   <style>
     body {
-      width: 320px;
+      width: 340px;
       margin: 0;
       padding: 16px;
       font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -29,22 +29,59 @@
       font-weight: 800;
       font-size: 16px;
     }
-    h1 {
-      font-size: 15px;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .sub {
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    h1 { font-size: 15px; margin: 0; line-height: 1.2; }
+    .sub { font-size: 11px; color: #94a3b8; }
     .card {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
       font-size: 12px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .term-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .term-btn {
+      flex: 1;
+      min-width: 60px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .term-btn:hover { border-color: #6366f1; color: #fff; }
+    .term-btn.active {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.35);
+    }
+    .year-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      outline: none;
     }
     .row {
       display: flex;
@@ -68,11 +105,42 @@
     .btn:hover { background: #059669; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .status {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 11.5px;
       color: #cbd5e1;
       min-height: 16px;
     }
+    .sem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .sem-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: #0f172a;
+      border: 1px solid #334155;
+    }
+    .sem-item.active-sem { border-color: #10b981; }
+    .sem-meta { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+    .apply-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: none;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .apply-btn:hover { background: #4338ca; }
     .links {
       display: flex;
       gap: 8px;
@@ -98,23 +166,37 @@
     <div class="logo">S</div>
     <div>
       <h1>StudyHub VLU Sync</h1>
-      <div class="sub">Đồng bộ TKB thời gian thực từ VLU</div>
+      <div class="sub">Phân biệt & đồng bộ riêng từng học kỳ</div>
     </div>
   </div>
 
+  <!-- Semester Picker -->
+  <div class="card">
+    <div class="section-title">Chọn học kỳ cần đồng bộ</div>
+    <div id="term-buttons" class="term-grid"></div>
+    <select id="year-select" class="year-select">
+      <option value="">Năm học: Tự động theo cổng VLU</option>
+    </select>
+  </div>
+
+  <button id="btn-sync-now" class="btn">🔄 Đồng bộ HK2 ngay</button>
+  <div id="status-text" class="status"></div>
+
+  <!-- Saved Separate Semesters -->
+  <div class="card" style="margin-top: 10px;">
+    <div class="section-title">Các học kỳ đã lưu riêng biệt</div>
+    <div id="saved-semesters-list" class="sem-list">
+      <div style="color:#64748b; font-size:11px;">Chưa có học kỳ nào được lưu.</div>
+    </div>
+  </div>
+
+  <!-- Auto-sync Setting -->
   <div class="card">
     <div class="row">
-      <span style="color:#94a3b8;">Đồng bộ gần nhất:</span>
-      <strong id="last-sync">Chưa đồng bộ</strong>
-    </div>
-    <div class="row">
-      <span style="color:#94a3b8;">Tự động mỗi 6 giờ:</span>
+      <span style="color:#94a3b8;">Tự động đồng bộ HK đang chọn (6 giờ):</span>
       <input type="checkbox" id="toggle-auto-sync" />
     </div>
   </div>
-
-  <button id="btn-sync-now" class="btn">🔄 Đồng bộ TKB VLU ngay</button>
-  <div id="status-text" class="status"></div>
 
   <div class="links">
     <a class="link-btn" href="https://hnam20076.github.io/StudyHub/" target="_blank">Mở StudyHub</a>
